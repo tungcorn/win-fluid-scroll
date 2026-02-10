@@ -98,10 +98,13 @@ internal static class NativeMethods
         return (short)((mouseData >> 16) & 0xFFFF);
     }
 
+    // Marker to identify our injected events (prevents re-interception by hook)
+    public static readonly IntPtr InjectedMarker = new(0x574653); // "WFS" in hex
+
     /// <summary>
-    /// Sends a mouse wheel input event.
+    /// Sends a mouse wheel input event with InjectedMarker to prevent re-interception.
     /// </summary>
-    public static void SendMouseWheel(int delta, bool horizontal = false)
+    public static void SendMouseWheel(int delta, bool isHorizontal = false)
     {
         var input = new INPUT
         {
@@ -111,9 +114,9 @@ internal static class NativeMethods
                 dx = 0,
                 dy = 0,
                 mouseData = delta,
-                dwFlags = horizontal ? MOUSEEVENTF_HWHEEL : MOUSEEVENTF_WHEEL,
+                dwFlags = isHorizontal ? MOUSEEVENTF_HWHEEL : MOUSEEVENTF_WHEEL,
                 time = 0,
-                dwExtraInfo = GetMessageExtraInfo()
+                dwExtraInfo = InjectedMarker
             }
         };
 

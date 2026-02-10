@@ -38,6 +38,7 @@ public partial class App : System.Windows.Application
     protected override void OnExit(ExitEventArgs e)
     {
         _mouseHook?.Uninstall();
+        _scrollEngine?.Dispose();
         _trayIcon?.Dispose();
         base.OnExit(e);
     }

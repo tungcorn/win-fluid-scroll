@@ -13,9 +13,6 @@ public class MouseHook
     private IntPtr _hookId = IntPtr.Zero;
     private LowLevelMouseProc? _hookProc;
 
-    // Extra info marker to identify our own injected events
-    private static readonly IntPtr InjectedMarker = new(0x574653); // "WFS" in hex
-
     public bool IsInstalled => _hookId != IntPtr.Zero;
 
     public MouseHook(ScrollEngine scrollEngine)
